@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1e3a8a" />
+    <title>Bíblia — Gerenciador & Leitor</title>
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="topbar-left">
+          <span class="status-pill" id="statusArquivo"
+            >Carregando biblia.json...</span
+          >
+        </div>
+
+        <div class="topbar-right">
+          <button
+            type="button"
+            class="ghost"
+            id="btnToggleLivros"
+            title="Mostrar ou ocultar livros e capítulos"
+          >
+            Livros
+          </button>
+          <button
+            type="button"
+            class="ghost"
+            id="btnTema"
+            title="Alternar tema claro/escuro"
+          >
+            Tema escuro
+          </button>
+          <button
+            type="button"
+            class="ghost"
+            id="btnFonteMenos"
+            title="Diminuir fonte"
+          >
+            A-
+          </button>
+          <button
+            type="button"
+            class="ghost"
+            id="btnFonteMais"
+            title="Aumentar fonte"
+          >
+            A+
+          </button>
+        </div>
+      </div>
+
+      <form class="ref-form" id="formRef">
+        <input
+          type="text"
+          id="inputRef"
+          class="ref-input"
+          placeholder="Ex: gn 1, gn 1:3, gn 1:1-4"
+          disabled
+        />
+        <button type="submit" id="btnIrRef" disabled>Ir</button>
+      </form>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar" id="sidebarLivros">
+        <input
+          type="text"
+          id="filtroLivro"
+          class="livro-filtro"
+          placeholder="Filtrar livro ou abreviação..."
+          disabled
+        />
+        <div class="livros-lista" id="listaLivros"></div>
+        <div class="caps-strip" id="listaCapitulos"></div>
+      </aside>
+
+      <section class="reader-pane" id="readerPane">
+        <div class="reader-card">
+          <div class="reader-header">
+            <h1 class="reader-title" id="tituloLeitura">Carregando...</h1>
+            <div class="reader-nav">
+              <button
+                type="button"
+                id="btnProjetar"
+                disabled
+                title="Projetar trecho ou versículo em tela cheia"
+              >
+                Projetar
+              </button>
+              <button
+                type="button"
+                class="ghost"
+                id="btnCopiarTrecho"
+                disabled
+                title="Copia versículos destacados ou o capítulo inteiro"
+              >
+                Copiar trecho
+              </button>
+              <button type="button" class="ghost" id="btnCapAnterior" disabled>
+                ← Anterior
+              </button>
+              <button type="button" class="ghost" id="btnCapProximo" disabled>
+                Próximo →
+              </button>
+            </div>
+          </div>
+          <div
+            class="sugestoes-barra"
+            id="areaSugestoes"
+            style="display: none"
+          ></div>
+          <div id="areaErro"></div>
+          <div class="leitura-texto" id="areaLeitura"></div>
+        </div>
+
+        <button
+          type="button"
+          class="btn-topo"
+          id="btnTopo"
+          title="Voltar ao topo do capítulo"
+        >
+          ↑ Topo
+        </button>
+      </section>
+
+      <aside class="tool-pane">
+        <div class="tabs">
+          <button type="button" class="tab-btn ativa" data-tab="busca">
+            Busca
+          </button>
+          <button type="button" class="tab-btn" data-tab="favoritos">
+            Favoritos (<span id="qtdFav">0</span>)
+          </button>
+        </div>
+
+        <div class="tab-body" id="painelBusca">
+          <div class="busca-box">
+            <input
+              type="text"
+              id="inputPalavra"
+              class="busca-input"
+              placeholder="Buscar palavra ou frase..."
+              disabled
+            />
+            <button type="button" id="btnBuscarPalavra" disabled>Buscar</button>
+          </div>
+          <label class="busca-check">
+            <input type="checkbox" id="chkSemAcento" checked />
+            Ignorar acentos
+          </label>
+          <div id="resultadosBusca"></div>
+        </div>
+
+        <div class="tab-body" id="painelFavoritos" style="display: none">
+          <div id="listaFavoritos"></div>
+        </div>
+      </aside>
+    </main>
+
+    <section class="projecao-overlay" id="overlayProjecao" aria-live="polite">
+      <div class="projecao-topo">
+        <div class="projecao-ref" id="projRef"></div>
+        <div class="projecao-controles">
+          <button type="button" class="ghost" id="btnProjFonteMenos">A-</button>
+          <button type="button" class="ghost" id="btnProjFonteMais">A+</button>
+          <button type="button" class="ghost" id="btnProjAnterior">
+            ← Anterior
+          </button>
+          <button type="button" class="ghost" id="btnProjProximo">
+            Próximo →
+          </button>
+          <button type="button" id="btnSairProjecao">Sair (Esc)</button>
+        </div>
+      </div>
+
+      <div class="projecao-centro" id="projConteudo"></div>
+
+      <div class="projecao-rodape">
+        <span>Use ← e → para avançar/voltar versículos</span>
+        <span>Pressione Esc para encerrar a projeção</span>
+      </div>
+    </section>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

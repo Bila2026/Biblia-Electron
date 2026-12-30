@@ -1,0 +1,41 @@
+{
+  "name": "biblia-desktop",
+  "version": "2.0.0",
+  "description": "Gerenciador e leitor bíblico desktop em Electron",
+  "author": "Felipe",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.biblia.leitor",
+    "productName": "Bíblia — Gerenciador & Leitor",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "biblia.json",
+        "to": "biblia.json"
+      }
+    ],
+    "linux": {
+      "target": "AppImage",
+      "category": "Education",
+      "icon": "src/icon-512.png"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    }
+  }
+}
